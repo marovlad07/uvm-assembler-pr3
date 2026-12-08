@@ -5,9 +5,11 @@ import json
 import sys
 
 from .assembler import read_source
-from .codec import encode_instruction, encode_program, hexadecimal
+from .codec import encode_instruction, encode_program, hexadecimal, read_binary
+from .dump import parse_range, write_dump
 from .errors import UVMError
 from .files import distinct_paths, write_binary
+from .machine import Machine
 
 
 def parser():
@@ -18,6 +20,11 @@ def parser():
     assemble.add_argument("--input", required=True, help="Исходный JSON")
     assemble.add_argument("--output", required=True, help="Двоичный результат")
     assemble.add_argument("--test", action="store_true", help="Поля и байты")
+    interpret = commands.add_parser("interpret", help="Исполнить бинарный код")
+    interpret.add_argument("--input", required=True, help="Бинарная программа")
+    interpret.add_argument("--dump", required=True, help="Дамп памяти CSV")
+    interpret.add_argument("--range", required=True, dest="address_range",
+                           help="START:STOP, STOP не включен, шаг 5 байт")
     return root
 
 
@@ -40,8 +47,22 @@ def main(argv=None):
     """Dispatch CLI operations and give predictable process exit codes."""
     args = parser().parse_args(argv)
     try:
-        assemble_program(args)
+        if args.command == "assemble":
+            assemble_program(args)
+        else:
+            interpret_program(args)
     except (UVMError, OSError, UnicodeError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
         return 2
     return 0
+
+
+def interpret_program(args):
+    """Execute shared-memory code and save the selected memory range."""
+    distinct_paths(args.input, args.dump)
+    start, stop = parse_range(args.address_range)
+    machine = Machine(read_binary(args.input)).run()
+    write_dump(machine.memory, args.dump, start, stop)
+    print(f"Выполнено команд: {machine.steps}")
+    print(f"Аккумулятор: {machine.accumulator}")
+    print(f"Дамп памяти: {args.dump}, диапазон [{start}, {stop})")
