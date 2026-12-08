@@ -1,0 +1,40 @@
+"""Expose the assembler's stage-one command-line interface."""
+
+import argparse
+import json
+import sys
+
+from .assembler import read_source
+from .errors import UVMError
+
+
+def parser():
+    """Define required file paths and the assembler test-mode flag."""
+    root = argparse.ArgumentParser(description="УВМ, ПР №3, вариант 14")
+    commands = root.add_subparsers(dest="command", required=True)
+    assemble = commands.add_parser("assemble", help="Ассемблировать JSON")
+    assemble.add_argument("--input", required=True, help="Исходный JSON")
+    assemble.add_argument("--output", required=True, help="Двоичный результат")
+    assemble.add_argument("--test", action="store_true", help="Поля и байты")
+    return root
+
+
+def assemble_program(args):
+    """Print intermediate A/B fields for the stage-one prototype."""
+    instructions = read_source(args.input)
+    if args.test:
+        for number, instruction in enumerate(instructions, start=1):
+            fields = json.dumps(instruction.fields(), ensure_ascii=False)
+            print(f"{number}: {fields}")
+    print(f"Разобрано команд: {len(instructions)}")
+
+
+def main(argv=None):
+    """Dispatch CLI operations and give predictable process exit codes."""
+    args = parser().parse_args(argv)
+    try:
+        assemble_program(args)
+    except (UVMError, OSError, UnicodeError) as error:
+        print(f"Ошибка: {error}", file=sys.stderr)
+        return 2
+    return 0
