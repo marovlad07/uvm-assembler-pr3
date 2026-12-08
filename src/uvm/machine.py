@@ -23,15 +23,17 @@ class Machine:
         self.steps = 0
 
     def execute(self, instruction):
-        """Perform load, read and write operations for stage three."""
+        """Apply an instruction, including abs through the accumulator pointer."""
         if instruction.opcode == Opcode.LOAD_CONST:
             self.accumulator = instruction.operand
         elif instruction.opcode == Opcode.READ:
             self.accumulator = self.memory.read_word(instruction.operand)
         elif instruction.opcode == Opcode.WRITE:
             self.memory.write_word(instruction.operand, self.accumulator)
+        elif instruction.opcode == Opcode.ABS:
+            self.accumulator = abs(self.memory.read_word(self.accumulator))
         else:
-            raise UVMError("Операция abs будет добавлена на этапе 4")
+            raise UVMError("Неизвестная операция интерпретатора")
 
     def run(self):
         """Fetch, decode and execute without using a separate immutable code."""
