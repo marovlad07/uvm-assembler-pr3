@@ -5,7 +5,9 @@ import json
 import sys
 
 from .assembler import read_source
+from .codec import encode_instruction, encode_program, hexadecimal
 from .errors import UVMError
+from .files import distinct_paths, write_binary
 
 
 def parser():
@@ -20,13 +22,18 @@ def parser():
 
 
 def assemble_program(args):
-    """Print intermediate A/B fields for the stage-one prototype."""
+    """Assemble JSON and optionally print physical fields and output bytes."""
+    distinct_paths(args.input, args.output)
     instructions = read_source(args.input)
+    data = encode_program(instructions)
+    write_binary(args.output, data)
     if args.test:
         for number, instruction in enumerate(instructions, start=1):
             fields = json.dumps(instruction.fields(), ensure_ascii=False)
-            print(f"{number}: {fields}")
-    print(f"Разобрано команд: {len(instructions)}")
+            encoded = hexadecimal(encode_instruction(instruction))
+            print(f"{number}: {fields} | {encoded}")
+    print(f"Ассемблировано команд: {len(instructions)}")
+    print(f"Записано байт: {len(data)}")
 
 
 def main(argv=None):
