@@ -5,7 +5,6 @@ from pathlib import Path
 
 from .errors import UVMError
 from .memory import WORD_BYTES, checked_span
-from .spec import ZERO
 
 MAX_DUMP_WORDS = 100000
 

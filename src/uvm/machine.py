@@ -23,7 +23,7 @@ class Machine:
         self.steps = 0
 
     def execute(self, instruction):
-        """Apply an instruction, including abs through the accumulator pointer."""
+        """Apply one instruction; abs dereferences the accumulator address."""
         if instruction.opcode == Opcode.LOAD_CONST:
             self.accumulator = instruction.operand
         elif instruction.opcode == Opcode.READ:

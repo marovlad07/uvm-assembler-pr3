@@ -30,6 +30,8 @@ class MemoryTests(unittest.TestCase):
     def test_memory_boundaries(self):
         """Reject wrapping reads, writes and data overflow."""
         memory = Memory()
+        memory.write_word(ADDRESS_SPACE - WORD_BYTES, WORD_MAX)
+        self.assertEqual(memory.read_word(ADDRESS_SPACE - WORD_BYTES), WORD_MAX)
         for address in (-1, ADDRESS_SPACE - WORD_BYTES + 1):
             with self.subTest(address=address), self.assertRaises(UVMError):
                 memory.read_word(address)

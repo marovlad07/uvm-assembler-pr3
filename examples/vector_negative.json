@@ -1,0 +1,116 @@
+[
+  {
+    "op": "load_const",
+    "value": -1
+  },
+  {
+    "op": "write",
+    "address": 512
+  },
+  {
+    "op": "load_const",
+    "value": -5
+  },
+  {
+    "op": "write",
+    "address": 517
+  },
+  {
+    "op": "load_const",
+    "value": -12
+  },
+  {
+    "op": "write",
+    "address": 522
+  },
+  {
+    "op": "load_const",
+    "value": -25
+  },
+  {
+    "op": "write",
+    "address": 527
+  },
+  {
+    "op": "load_const",
+    "value": -100
+  },
+  {
+    "op": "write",
+    "address": 532
+  },
+  {
+    "op": "load_const",
+    "value": -511
+  },
+  {
+    "op": "write",
+    "address": 537
+  },
+  {
+    "op": "load_const",
+    "value": 512
+  },
+  {
+    "op": "abs"
+  },
+  {
+    "op": "write",
+    "address": 512
+  },
+  {
+    "op": "load_const",
+    "value": 517
+  },
+  {
+    "op": "abs"
+  },
+  {
+    "op": "write",
+    "address": 517
+  },
+  {
+    "op": "load_const",
+    "value": 522
+  },
+  {
+    "op": "abs"
+  },
+  {
+    "op": "write",
+    "address": 522
+  },
+  {
+    "op": "load_const",
+    "value": 527
+  },
+  {
+    "op": "abs"
+  },
+  {
+    "op": "write",
+    "address": 527
+  },
+  {
+    "op": "load_const",
+    "value": 532
+  },
+  {
+    "op": "abs"
+  },
+  {
+    "op": "write",
+    "address": 532
+  },
+  {
+    "op": "load_const",
+    "value": 537
+  },
+  {
+    "op": "abs"
+  },
+  {
+    "op": "write",
+    "address": 537
+  }
+]
